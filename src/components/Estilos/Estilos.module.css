@@ -53,6 +53,8 @@
 .tarjeta {
   flex: 0 0 225px;
   scroll-snap-align: center;
+  /* Un deslizamiento pasa una sola tarjeta, aunque se haga con fuerza */
+  scroll-snap-stop: always;
   transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -91,9 +93,18 @@
   }
 }
 
+/* Al mantener el dedo sobre el celular no aparece el recuadro azul del sistema,
+   ni se selecciona texto, ni sale el menú de guardar imagen */
 .vista {
   position: relative;
   margin-bottom: 18px;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+
+.vista img {
+  -webkit-user-drag: none;
 }
 
 /* Vista previa a 75 %: el celular de 300 x 620 ocupa 225 x 465 */
