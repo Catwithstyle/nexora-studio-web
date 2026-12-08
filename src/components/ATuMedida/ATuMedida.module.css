@@ -375,6 +375,13 @@
     display: none;
   }
 
+  /* Al recorrer con el teclado, el campo enfocado no queda tapado por la muestra fija
+     (encabezado de 64 px + muestra de unos 190 px) */
+  .campo input,
+  .opcion input {
+    scroll-margin-top: calc(var(--alto-encabezado) + 200px);
+  }
+
   .muestraBoton {
     grid-area: boton;
     min-height: 38px;
