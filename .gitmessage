@@ -1,0 +1,9 @@
+
+
+# <tipo>(<zona opcional>): <qué hace, en presente y en minúscula>
+#
+# Tipos: feat, fix, perf, style, refactor, docs, chore, ci
+# Ejemplo: fix(galeria): el carrusel ya no se traba en el celular
+#
+# Deja una línea en blanco y explica abajo el porqué, si hace falta.
+# Las líneas que empiezan con # no se guardan.

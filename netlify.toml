@@ -1,5 +1,5 @@
 # Configuración para Netlify cuando el proyecto se conecta desde GitHub.
-# (Si subes la carpeta dist arrastrándola, Netlify usa public/_headers, que ya va dentro de dist.)
+# Los encabezados de seguridad y caché (_headers) los genera vite.config.js dentro de dist.
 [build]
   command = "npm run build"
   publish = "dist"

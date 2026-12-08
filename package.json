@@ -2,7 +2,16 @@
   "name": "nexora-studio",
   "private": true,
   "version": "0.1.0",
+  "description": "Página de Nexora Studio: páginas web para negocios en Nicaragua",
+  "homepage": "https://jade-phoenix-c379b4.netlify.app",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Catwithstyle/nexora-studio-web.git"
+  },
   "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "vite",
     "build": "vite build",
