@@ -55,7 +55,7 @@
   scroll-snap-align: center;
   /* Un deslizamiento pasa una sola tarjeta, aunque se haga con fuerza */
   scroll-snap-stop: always;
-  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Las tarjetas de los lados se achican y solo su teléfono se atenúa; el texto queda legible */
@@ -68,7 +68,7 @@
 }
 
 .vista {
-  transition: opacity 0.4s;
+  transition: opacity 0.25s;
 }
 
 /* PC: cuadrícula centrada, todo a la vista sin barras de desplazamiento */
@@ -310,7 +310,7 @@
 .puntoActivo {
   height: 8px;
   border-radius: 999px;
-  transition: width 0.3s, background-color 0.3s;
+  transition: width 0.2s, background-color 0.2s;
 }
 
 .punto {

@@ -1,4 +1,4 @@
-import { memo, useEffect, useRef, useState } from "react";
+import { memo, useDeferredValue, useEffect, useRef, useState } from "react";
 import { ContextoVistaPrevia } from "../../demos/comunes/contextoVista.js";
 import { demos } from "../../demos/index.js";
 import { useCarrusel } from "../../hooks/useCarrusel.js";
@@ -15,6 +15,8 @@ export function Estilos({ alProbar }) {
   const t = useT();
   const fila = useRef(null);
   const carrusel = useCarrusel(fila);
+  // Los demos vecinos se cargan con prioridad baja: primero se mueve el carrusel, después se dibujan
+  const activaDiferida = useDeferredValue(carrusel.activa);
   const ultima = demos.length - 1;
   const seccion = useRef(null);
   const [cerca, setCerca] = useState(false);
@@ -50,7 +52,7 @@ export function Estilos({ alProbar }) {
               demo={d}
               alProbar={alProbar}
               activa={!carrusel.conScroll || carrusel.activa === i}
-              mostrar={cerca && (!carrusel.conScroll || Math.abs(carrusel.activa - i) <= 1)}
+              mostrar={cerca && (!carrusel.conScroll || Math.abs(activaDiferida - i) <= 2)}
               retraso={(i % 4) * 0.08}
             />
           ))}
