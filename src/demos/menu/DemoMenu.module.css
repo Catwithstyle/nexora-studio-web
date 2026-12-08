@@ -1,0 +1,267 @@
+.raiz {
+  composes: app from "../comunes/comunes.module.css";
+  --d-fondo: #1e1916;
+  --d-texto: #f6ead8;
+  --d-suave: #cdbba5;
+  --d-linea: #4a3e36;
+  --d-superficie: #2d2622;
+  --d-acento: #f2774a;
+  --d-sobre-acento: #1e1916;
+  --d-exito: #7fd39b;
+  --d-error: #ff8a7a;
+  --d-radio: 12px;
+  font-family: "Figtree Variable", sans-serif;
+}
+
+/* Portada con foto; la franja de arriba queda detrás de la cámara */
+.portada {
+  position: relative;
+  padding: calc(var(--espacio-camara, 0px) + 8px) 16px 18px;
+  color: #fff6ea;
+  background: #2d2622;
+}
+
+.portada img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.portada::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(20, 14, 10, 0.55) 0%, rgba(20, 14, 10, 0.2) 35%, rgba(20, 14, 10, 0.92) 100%);
+}
+
+.portada > :not(img) {
+  position: relative;
+  z-index: 1;
+}
+
+.portadaFila {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 64px;
+}
+
+.mesa {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #f2774a;
+  color: #1e1916;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.nombre {
+  font: 800 32px/1 "Bricolage Grotesque Variable", sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.lema {
+  margin-top: 4px;
+}
+
+.pestanas {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  gap: 6px;
+  padding: 12px;
+  background: var(--d-fondo);
+}
+
+.pestanas button {
+  flex: 1;
+  min-height: 44px;
+  border-radius: 999px;
+  background: var(--d-superficie);
+  color: var(--d-texto);
+  font-weight: 600;
+}
+
+.pestanas button:hover {
+  text-decoration: underline;
+}
+
+.pestanas button:active {
+  transform: translateY(1px);
+}
+
+.pestanas button[aria-selected="true"] {
+  background: var(--d-texto);
+  color: var(--d-fondo);
+}
+
+.lista {
+  list-style: none;
+  margin: 0;
+  padding: 0 12px;
+  display: grid;
+  gap: 4px;
+}
+
+.plato {
+  display: grid;
+  grid-template-columns: 76px 1fr 44px;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--d-linea);
+}
+
+.plato img {
+  width: 76px;
+  height: 76px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.platoTexto {
+  min-width: 0;
+}
+
+.platoNombre {
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.platoDescripcion {
+  margin-top: 2px;
+  color: var(--d-suave);
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+
+.platoPie {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.precio {
+  font-weight: 800;
+}
+
+.etiquetaPlato {
+  padding: 1px 7px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px var(--d-suave);
+  color: var(--d-suave);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.sumar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--d-acento);
+  color: var(--d-sobre-acento);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+  transition: transform 0.15s;
+}
+
+.sumar:hover {
+  transform: scale(1.08);
+}
+
+.sumar:active {
+  transform: scale(0.9);
+}
+
+.cuenta {
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.mesero {
+  display: block;
+  width: calc(100% - 24px);
+  min-height: 46px;
+  margin: 16px 12px 20px;
+  border-radius: var(--d-radio);
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--d-linea);
+  color: var(--d-texto);
+  font-weight: 700;
+}
+
+.mesero:hover {
+  box-shadow: inset 0 0 0 2.5px var(--d-texto);
+  text-decoration: underline;
+}
+
+.mesero:active {
+  transform: translateY(1px);
+}
+
+.barraOrden {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Hoja de la orden */
+.lineas {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.linea {
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  gap: 10px;
+  align-items: center;
+}
+
+.linea img {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.lineaNombre {
+  display: grid;
+  min-width: 0;
+  font-size: 13px;
+}
+
+.lineaNombre span {
+  color: var(--d-suave);
+}
+
+.vacio {
+  padding: 20px 0;
+  text-align: center;
+  color: var(--d-suave);
+}
+
+.cierre {
+  display: grid;
+  gap: 12px;
+}
+
+.numero {
+  color: var(--d-suave);
+  font-weight: 600;
+  text-align: center;
+}
+
+.notaCocina {
+  color: var(--d-suave);
+  font-style: italic;
+}

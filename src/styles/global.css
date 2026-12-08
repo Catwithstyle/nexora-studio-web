@@ -1,0 +1,149 @@
+/* Variables, base y reglas que valen para toda la página.
+   Los estilos de cada componente están junto a su archivo .jsx. */
+
+:root {
+  /* Paleta de la marca (ver DESIGN.md). Los componentes usan los nombres por función de abajo. */
+  --sol: #ffb547;
+  --sol-fuerte: #ffa21a;
+  --sobre-sol: #0b1d22;
+  --titulos: "Unbounded Variable", system-ui, sans-serif;
+  --cuerpo: "Figtree Variable", system-ui, sans-serif;
+  --lado: clamp(16px, 5vw, 56px);
+  --ancho: 1200px;
+  --alto-encabezado: 64px;
+}
+
+/* Tema oscuro: el lago de noche */
+:root,
+:root[data-tema="oscuro"] {
+  color-scheme: dark;
+  --fondo: #0b1d22;
+  --fondo-2: #10303a;
+  --texto: #e9f1ee;
+  --suave: #9fb7b1;
+  --linea: rgba(159, 183, 177, 0.22);
+  --linea-fuerte: rgba(233, 241, 238, 0.45);
+  --velo: rgba(11, 29, 34, 0.86);
+  --resplandor: rgba(255, 181, 71, 0.1);
+  --sombra-telefono: rgba(0, 0, 0, 0.7);
+  --foco: #ffb547;
+}
+
+/* Tema claro: el lago de mañana */
+:root[data-tema="claro"] {
+  color-scheme: light;
+  --fondo: #f3efe6;
+  --fondo-2: #e4ddcd;
+  --texto: #10262c;
+  --suave: #47605c;
+  --linea: rgba(16, 38, 44, 0.18);
+  --linea-fuerte: rgba(16, 38, 44, 0.5);
+  --velo: rgba(243, 239, 230, 0.86);
+  --resplandor: rgba(255, 162, 26, 0.16);
+  --sombra-telefono: rgba(16, 38, 44, 0.35);
+  --foco: #a65400;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  overflow-x: clip;
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--alto-encabezado);
+}
+
+/* El cambio de tema se funde en medio segundo; Preferencias.jsx pone y quita esta marca */
+:root[data-cambiando-tema] *,
+:root[data-cambiando-tema] *::before,
+:root[data-cambiando-tema] *::after {
+  transition:
+    background-color 0.35s,
+    border-color 0.35s,
+    color 0.35s !important;
+}
+
+/* Un solo fondo para toda la página: se oscurece hacia el medio como un lago
+   que gana hondura y vuelve a aclarar al final. Sin cortes entre secciones. */
+body {
+  margin: 0;
+  background: linear-gradient(180deg, var(--fondo) 0%, var(--fondo-2) 42%, var(--fondo-2) 58%, var(--fondo) 100%);
+  background-color: var(--fondo);
+  color: var(--texto);
+  font-family: var(--cuerpo);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--titulos);
+  margin: 0;
+  line-height: 1.05;
+}
+
+p {
+  margin: 0;
+}
+
+a,
+button,
+summary,
+select,
+label[for],
+input[type="checkbox"],
+input[type="radio"] {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 3px;
+}
+
+.saltar {
+  position: absolute;
+  left: 16px;
+  top: -60px;
+  z-index: 30;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--sol);
+  color: var(--sobre-sol);
+  font-weight: 700;
+}
+
+.saltar:focus {
+  top: 12px;
+}
+
+.saltar:hover {
+  text-decoration: underline;
+}
+
+.saltar:active {
+  transform: translateY(1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

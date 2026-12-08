@@ -1,0 +1,365 @@
+/* Controles compartidos por los demos tipo app.
+   Cada demo define sus colores con estas variables en su raíz:
+   --d-fondo, --d-texto, --d-suave, --d-linea, --d-superficie,
+   --d-acento, --d-sobre-acento, --d-radio, --d-exito, --d-error */
+
+.principal,
+.secundario {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 16px;
+  border-radius: var(--d-radio, 12px);
+  font-weight: 700;
+  font-size: 15px;
+  transition: transform 0.15s, opacity 0.15s;
+}
+
+.principal {
+  background: var(--d-acento);
+  color: var(--d-sobre-acento);
+}
+
+.secundario {
+  background: transparent;
+  color: var(--d-texto);
+  box-shadow: inset 0 0 0 1.5px var(--d-linea);
+}
+
+.principal:hover:not(:disabled),
+.secundario:hover:not(:disabled) {
+  text-decoration: underline;
+}
+
+.principal:active:not(:disabled),
+.secundario:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.principal:disabled,
+.secundario:disabled {
+  opacity: 0.45;
+}
+
+/* Barra fija al pie de un demo (carrito, botones de pasos) */
+.barraPie {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px 14px;
+  background: var(--d-fondo);
+  border-top: 1px solid var(--d-linea);
+}
+
+/* Contador - n + */
+.contador {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1.5px var(--d-linea);
+}
+
+.contador button {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--d-texto);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.contador button:hover:not(:disabled) {
+  background: var(--d-superficie);
+  transform: scale(1.08);
+}
+
+.contador button:active:not(:disabled) {
+  transform: scale(0.92);
+}
+
+.contador button:disabled {
+  opacity: 0.35;
+}
+
+.contador output {
+  min-width: 22px;
+  text-align: center;
+  font-weight: 700;
+}
+
+/* Grupo de opciones (radios con aspecto de tarjeta) */
+.grupo {
+  margin: 0 0 16px;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.grupo legend {
+  margin-bottom: 8px;
+  padding: 0;
+  font-weight: 700;
+}
+
+.opciones {
+  display: grid;
+  grid-template-columns: repeat(var(--columnas, 2), minmax(0, 1fr));
+  gap: 8px;
+}
+
+.opcion {
+  position: relative;
+  display: grid;
+  align-content: center;
+  min-height: 44px;
+  padding: 8px 6px;
+  border-radius: var(--d-radio, 12px);
+  box-shadow: inset 0 0 0 1.5px var(--d-linea);
+  cursor: pointer;
+  text-align: center;
+}
+
+.opcion input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.opcion:hover {
+  box-shadow: inset 0 0 0 2.5px var(--d-texto);
+}
+
+.opcion:hover .opcionNombre {
+  text-decoration: underline;
+}
+
+.opcion:has(input:checked) {
+  background: var(--d-texto);
+  color: var(--d-fondo);
+  box-shadow: none;
+}
+
+.opcion:has(input:focus-visible) {
+  outline: 3px solid var(--d-acento);
+  outline-offset: 2px;
+}
+
+.opcion:has(input:disabled) {
+  cursor: not-allowed;
+  opacity: 0.45;
+  text-decoration: line-through;
+}
+
+.opcionNombre {
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.opcionDetalle {
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+/* Campos de formulario */
+.campo {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.campo label {
+  font-weight: 700;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: var(--d-radio, 12px);
+  box-shadow: inset 0 0 0 1.5px var(--d-linea);
+  background: var(--d-superficie);
+  color: var(--d-texto);
+  font: inherit;
+  font-size: 16px;
+}
+
+.campo textarea {
+  min-height: 72px;
+  resize: vertical;
+}
+
+.campo input:focus-visible,
+.campo select:focus-visible,
+.campo textarea:focus-visible {
+  outline: 3px solid var(--d-acento);
+  outline-offset: 1px;
+}
+
+/* --d-error lo cambian los demos de fondo oscuro por un rojo claro que se lea */
+.campo [aria-invalid="true"] {
+  box-shadow: inset 0 0 0 2px var(--d-error, #b42318);
+}
+
+.error {
+  color: var(--d-error, #b42318);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Hoja que sube desde abajo dentro del celular */
+.velo {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.hoja {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  max-height: 88%;
+  border-radius: 20px 20px 0 0;
+  background: var(--d-fondo);
+  color: var(--d-texto);
+}
+
+.hoja:focus {
+  outline: none;
+}
+
+.hojaCabeza {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 8px 4px 16px;
+}
+
+.hojaTitulo {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.cerrar {
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--d-texto);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cerrar:hover {
+  background: var(--d-superficie);
+}
+
+.hojaCuerpo {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 4px 16px 16px;
+  scrollbar-width: none;
+}
+
+/* Pantalla de éxito */
+.exito {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: calc(var(--espacio-camara, 0px) + 28px) 20px 20px;
+  overflow-y: auto;
+  text-align: center;
+  scrollbar-width: none;
+}
+
+/* Sin esto, con contenido largo el ícono se encoge hasta desaparecer */
+.exito > * {
+  flex-shrink: 0;
+}
+
+.check {
+  width: 76px;
+  height: 76px;
+  stroke: var(--d-exito, #18763f);
+}
+
+.exitoTitulo {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.exitoTitulo:focus {
+  outline: none;
+}
+
+.exitoCuerpo {
+  width: 100%;
+  display: grid;
+  gap: 10px;
+  text-align: left;
+}
+
+.exitoCuerpo > :last-child {
+  margin-top: 6px;
+}
+
+/* Resumen de líneas y totales */
+.resumen {
+  display: grid;
+  gap: 6px;
+  padding: 12px;
+  border-radius: var(--d-radio, 12px);
+  background: var(--d-superficie);
+}
+
+.fila {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.fila > :last-child {
+  flex: none;
+  white-space: nowrap;
+}
+
+.total {
+  padding-top: 6px;
+  border-top: 1px solid var(--d-linea);
+  font-weight: 800;
+}
+
+/* Aviso breve que aparece y se va */
+.aviso {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 76px;
+  z-index: 4;
+  padding: 12px 14px;
+  border-radius: var(--d-radio, 12px);
+  background: var(--d-texto);
+  color: var(--d-fondo);
+  font-weight: 600;
+}
+
+.cerrar:hover {
+  text-decoration-thickness: 2px;
+}
+
+.cerrar:active,
+.opcion:active {
+  transform: translateY(1px);
+}

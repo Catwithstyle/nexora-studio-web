@@ -1,0 +1,58 @@
+.hero {
+  max-width: var(--ancho);
+  margin: 0 auto;
+  padding: clamp(32px, 6vw, 72px) var(--lado) clamp(56px, 8vw, 96px);
+  display: grid;
+  gap: 48px;
+  align-items: center;
+}
+
+@media (min-width: 960px) {
+  .hero {
+    grid-template-columns: 1.15fr 1fr;
+    /* Deja asomar el inicio de la siguiente sección */
+    min-height: min(calc(100svh - var(--alto-encabezado) - 48px), 860px);
+  }
+}
+
+.titulo {
+  font-size: clamp(2.6rem, 8.2vw, 5.6rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+}
+
+/* Cada línea recorta su texto para que entre deslizándose desde abajo */
+.linea {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+
+.linea > span {
+  display: block;
+}
+
+.bajada {
+  max-width: 26rem;
+  margin: 28px 0 32px;
+  font-size: clamp(1.1rem, 2.2vw, 1.3rem);
+  color: var(--suave);
+}
+
+.escena {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 28px;
+  perspective: 1200px;
+}
+
+.telefono {
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+.capa {
+  height: 100%;
+}

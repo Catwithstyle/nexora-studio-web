@@ -1,0 +1,10 @@
+.acciones {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.centrado {
+  justify-content: center;
+}

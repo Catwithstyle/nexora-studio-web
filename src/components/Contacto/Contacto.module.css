@@ -1,0 +1,47 @@
+.contacto {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  justify-items: center;
+  gap: 22px;
+  padding: clamp(96px, 14vw, 160px) var(--lado) clamp(72px, 10vw, 120px);
+  text-align: center;
+}
+
+/* El sol del logo saliendo por abajo, muy tenue */
+.sol {
+  position: absolute;
+  bottom: -62vw;
+  left: 50%;
+  width: 90vw;
+  max-width: 1000px;
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: var(--sol);
+  opacity: 0.12;
+}
+
+@media (min-width: 1100px) {
+  .sol {
+    bottom: -720px;
+  }
+}
+
+.contenido {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 22px;
+}
+
+.contacto h2 {
+  max-width: 16ch;
+  font-size: clamp(2.2rem, 6.5vw, 4.6rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+}
+
+.contacto p {
+  color: var(--suave);
+}

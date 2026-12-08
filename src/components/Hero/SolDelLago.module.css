@@ -1,0 +1,34 @@
+/* Motivo de la marca: un sol con ondas de lago alrededor */
+.sol {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  width: min(520px, 118vw);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.onda {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid var(--linea);
+}
+
+.onda:nth-child(2) {
+  inset: 12%;
+}
+
+.onda:nth-child(3) {
+  inset: 24%;
+}
+
+.disco {
+  width: 52%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--sol);
+}

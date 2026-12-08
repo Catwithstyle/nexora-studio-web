@@ -1,0 +1,313 @@
+.estilos {
+  padding: clamp(48px, 7vw, 96px) 0 clamp(32px, 5vw, 64px);
+}
+
+.cabeza {
+  max-width: var(--ancho);
+  margin: 0 auto clamp(28px, 4vw, 48px);
+  padding: 0 var(--lado);
+  display: grid;
+  gap: 14px;
+}
+
+@media (min-width: 900px) {
+  .cabeza {
+    grid-template-columns: 1fr minmax(0, 26rem);
+    align-items: end;
+    gap: 40px;
+  }
+}
+
+.cabeza h2 {
+  font-size: clamp(2rem, 5.5vw, 3.6rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.cabeza p {
+  color: var(--suave);
+  font-size: 1.05rem;
+}
+
+.marco {
+  position: relative;
+}
+
+/* Celular y tableta: carrusel */
+.fila {
+  list-style: none;
+  margin: 0;
+  padding: 12px calc(50% - 112px) 16px;
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.fila::-webkit-scrollbar {
+  display: none;
+}
+
+.tarjeta {
+  flex: 0 0 225px;
+  scroll-snap-align: center;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Las tarjetas de los lados se achican y solo su teléfono se atenúa; el texto queda legible */
+.tarjeta[data-activa="false"] {
+  transform: scale(0.9);
+}
+
+.tarjeta[data-activa="false"] .vista {
+  opacity: 0.55;
+}
+
+.vista {
+  transition: opacity 0.4s;
+}
+
+/* PC: cuadrícula centrada, todo a la vista sin barras de desplazamiento */
+@media (min-width: 900px) {
+  .fila {
+    max-width: calc(var(--ancho) + 2 * var(--lado));
+    margin: 0 auto;
+    padding: 8px var(--lado) 0;
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: clamp(24px, 3vw, 44px);
+    row-gap: 56px;
+    overflow: visible;
+  }
+
+  .tarjeta[data-activa] {
+    transform: none;
+  }
+
+  .tarjeta[data-activa] .vista {
+    opacity: 1;
+  }
+}
+
+.vista {
+  position: relative;
+  margin-bottom: 18px;
+}
+
+/* Vista previa a 75 %: el celular de 300 x 620 ocupa 225 x 465 */
+.mini {
+  width: 225px;
+  height: 465px;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.escala {
+  width: 300px;
+  transform: scale(0.75);
+  transform-origin: top left;
+}
+
+/* Botón encima de todo el celular. Sin fondo propio: lo que se ve es el velo y el círculo */
+.abrir {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 34px;
+  background: transparent;
+}
+
+/* Velo sobre la pantalla: marca que es una vista previa que se toca. En PC va apenas
+   desenfocado; en celular el desenfoque se recalcula en cada cuadro del scroll y traba
+   la página, así que ahí el velo es solo un tono oscuro. */
+.velo {
+  position: absolute;
+  inset: 9px;
+  border-radius: 27px;
+  background: rgba(11, 29, 34, 0.3);
+  transition: background-color 0.35s;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .velo {
+    background: rgba(11, 29, 34, 0.22);
+    backdrop-filter: blur(2.5px);
+    transition:
+      backdrop-filter 0.35s,
+      background-color 0.35s;
+  }
+}
+
+.disco {
+  position: relative;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 2px;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  background: rgba(11, 29, 34, 0.82);
+  color: #fff;
+  box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.6);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.discoTexto {
+  font: 700 0.85rem/1 var(--cuerpo);
+}
+
+/* Ondas que salen del círculo, como un toque en la pantalla */
+.disco::before,
+.disco::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--sol);
+  opacity: 0;
+  pointer-events: none;
+}
+
+@keyframes onda {
+  from {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+
+/* En celular la tarjeta del centro late dos veces cada vez que llega al centro */
+.tarjeta[data-activa="true"] .disco::before {
+  animation: onda 1.6s ease-out 0.4s 2;
+}
+
+.tarjeta[data-activa="true"] .disco::after {
+  animation: onda 1.6s ease-out 1.2s 2;
+}
+
+.abrir:hover .velo,
+.abrir:focus-visible .velo {
+  background: rgba(11, 29, 34, 0.05);
+  backdrop-filter: blur(0);
+}
+
+.abrir:hover .disco {
+  transform: scale(1.08);
+}
+
+.abrir:hover .disco::before {
+  animation: onda 1.4s ease-out infinite;
+}
+
+.abrir:hover .disco::after {
+  animation: onda 1.4s ease-out 0.7s infinite;
+}
+
+.abrir:active .disco {
+  transform: scale(0.94);
+}
+
+.abrir:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 4px;
+}
+
+@media (hover: hover) {
+  .vista:hover .mini {
+    transform: translateY(-8px) rotate(-1.5deg);
+  }
+}
+
+.oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.tarjeta h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.tarjeta p {
+  margin: 6px 0 14px;
+  color: var(--suave);
+  font-size: 0.95rem;
+}
+
+.flecha {
+  position: absolute;
+  top: 245px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1.5px solid var(--linea-fuerte);
+  background: var(--fondo);
+  color: var(--texto);
+  transition: opacity 0.2s, transform 0.15s;
+}
+
+.flecha:hover:not(:disabled) {
+  border-color: var(--texto);
+  border-width: 2.5px;
+}
+
+.flecha:active:not(:disabled) {
+  transform: scale(0.92);
+}
+
+.flecha:disabled {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.izquierda {
+  left: max(8px, calc(50% - 112px - 62px));
+}
+
+.izquierda svg {
+  transform: scaleX(-1);
+}
+
+.derecha {
+  right: max(8px, calc(50% - 112px - 62px));
+}
+
+.puntos {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.punto,
+.puntoActivo {
+  height: 8px;
+  border-radius: 999px;
+  transition: width 0.3s, background-color 0.3s;
+}
+
+.punto {
+  width: 8px;
+  background: var(--linea-fuerte);
+}
+
+.puntoActivo {
+  width: 26px;
+  background: var(--sol);
+}

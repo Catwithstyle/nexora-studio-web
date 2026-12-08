@@ -1,0 +1,258 @@
+.raiz {
+  composes: app claro from "../comunes/comunes.module.css";
+  --d-fondo: #fbf6ee;
+  --d-texto: #2b1a10;
+  --d-suave: #6e5444;
+  --d-linea: #e4d6c3;
+  --d-superficie: #f3e8d8;
+  --d-acento: #2b1a10;
+  --d-sobre-acento: #fbf6ee;
+  --d-exito: #18763f;
+  --d-radio: 14px;
+  font-family: "Figtree Variable", sans-serif;
+}
+
+/* Portada con foto del local; la foto queda detrás de la cámara del celular */
+.portada {
+  position: relative;
+  padding: calc(var(--espacio-camara, 0px) + 54px) 16px 16px;
+  color: #fff;
+  background: #2b1a10;
+}
+
+.portada img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Degradado para que el texto blanco se lea sobre cualquier foto */
+.portada::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(20, 12, 6, 0.15) 0%, rgba(20, 12, 6, 0.85) 100%);
+}
+
+.portada > :not(img) {
+  position: relative;
+  z-index: 1;
+}
+
+.portada .etiqueta {
+  position: absolute;
+  top: calc(var(--espacio-camara, 0px) + 6px);
+  left: 16px;
+}
+
+.nombre {
+  font: 800 26px/1 "Bricolage Grotesque Variable", sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.lema {
+  margin-top: 4px;
+  opacity: 0.9;
+}
+
+.abierto {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.pestanas {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  gap: 6px;
+  padding: 12px;
+  background: var(--d-fondo);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.pestanas button {
+  flex: 1 0 auto;
+  min-height: 44px;
+  padding: 0 11px;
+  border-radius: 999px;
+  background: var(--d-superficie);
+  color: var(--d-texto);
+  font-weight: 600;
+}
+
+.pestanas button:hover {
+  text-decoration: underline;
+}
+
+.pestanas button[aria-selected="true"] {
+  background: var(--d-texto);
+  color: var(--d-fondo);
+}
+
+.rejilla {
+  list-style: none;
+  margin: 0;
+  padding: 0 12px 16px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.tarjeta {
+  width: 100%;
+  display: grid;
+  gap: 2px;
+  padding: 0 0 10px;
+  border-radius: var(--d-radio);
+  background: #fff;
+  color: var(--d-texto);
+  text-align: left;
+  overflow: hidden;
+  box-shadow: 0 1px 0 var(--d-linea);
+  transition: transform 0.2s;
+}
+
+.tarjeta:hover {
+  transform: translateY(-2px);
+}
+
+.tarjeta:hover .tarjetaNombre {
+  text-decoration: underline;
+}
+
+.tarjeta:active {
+  transform: scale(0.98);
+}
+
+.tarjeta img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  margin-bottom: 6px;
+}
+
+.tarjetaNombre,
+.tarjetaPrecio {
+  padding: 0 10px;
+}
+
+.tarjetaNombre {
+  font-weight: 700;
+}
+
+.tarjetaPrecio {
+  color: var(--d-suave);
+  font-weight: 600;
+}
+
+.barraCarrito {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.contadorCarrito {
+  display: inline-grid;
+  place-items: center;
+  min-width: 26px;
+  height: 26px;
+  margin-right: 8px;
+  border-radius: 999px;
+  background: var(--d-fondo);
+  color: var(--d-texto);
+  font-size: 13px;
+}
+
+/* Hoja de producto */
+.fotoGrande {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: var(--d-radio);
+  margin-bottom: 10px;
+}
+
+.descripcion {
+  margin-bottom: 14px;
+  color: var(--d-suave);
+}
+
+.cantidad {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  font-weight: 700;
+}
+
+/* Hoja del pedido */
+.lineas {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.linea {
+  display: grid;
+  grid-template-columns: 48px 1fr auto;
+  gap: 10px;
+  align-items: center;
+}
+
+.linea img {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.lineaTexto {
+  display: grid;
+  min-width: 0;
+}
+
+.lineaDetalle {
+  color: var(--d-suave);
+  font-size: 12px;
+}
+
+.lineaControles {
+  grid-column: 2 / -1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.vacio {
+  padding: 20px 0;
+  text-align: center;
+  color: var(--d-suave);
+}
+
+.pedidoNumero {
+  color: var(--d-suave);
+  font-weight: 600;
+  text-align: center;
+}
+
+.cierre {
+  display: grid;
+  gap: 12px;
+}
+
+.pestanas button:active {
+  transform: translateY(1px);
+}

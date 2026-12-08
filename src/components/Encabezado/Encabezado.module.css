@@ -1,0 +1,158 @@
+.caja {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--fondo);
+}
+
+/* En PC la barra deja ver la página detrás, desenfocada. En celular va sólida:
+   el desenfoque sobre una barra fija traba el scroll en teléfonos de gama media. */
+@media (hover: hover) and (pointer: fine) {
+  .caja {
+    background: var(--velo);
+    backdrop-filter: blur(10px);
+  }
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(var(--ancho) + 2 * var(--lado));
+  min-height: var(--alto-encabezado);
+  margin: 0 auto;
+  padding: 10px var(--lado);
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-right: auto;
+  font: 700 1.05rem/1 var(--titulos);
+  color: var(--texto);
+  text-decoration: none;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.logo:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--sol);
+  text-underline-offset: 6px;
+}
+
+.logo:active {
+  transform: translateY(1px);
+}
+
+.sol {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--sol);
+  box-shadow: 0 0 0 4px rgba(255, 181, 71, 0.22);
+}
+
+/* Enlaces a las secciones: solo donde hay espacio */
+.enlaces {
+  display: none;
+  list-style: none;
+  margin: 0 12px 0 0;
+  padding: 0;
+  gap: 4px;
+}
+
+.enlaces a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 999px;
+  color: var(--texto);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.enlaces a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--sol);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+.enlaces a:active {
+  transform: translateY(1px);
+}
+
+@media (min-width: 920px) {
+  .enlaces {
+    display: flex;
+  }
+}
+
+.controles {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.control {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid var(--linea-fuerte);
+  background: transparent;
+  color: var(--texto);
+  font: 700 0.85rem/1 var(--cuerpo);
+  letter-spacing: 0.02em;
+}
+
+.control:hover {
+  border-color: var(--texto);
+  border-width: 2.5px;
+}
+
+.control:active {
+  transform: scale(0.94);
+}
+
+.boton {
+  gap: 8px;
+  margin-left: 4px;
+}
+
+.iconoChat {
+  display: none;
+}
+
+/* En celular el botón de WhatsApp queda como un círculo con el ícono */
+@media (max-width: 520px) {
+  .boton {
+    width: 44px;
+    padding: 0;
+  }
+
+  .iconoChat {
+    display: block;
+  }
+
+  .textoBoton {
+    display: none;
+  }
+}
+
+@media (max-width: 360px) {
+  .logo {
+    gap: 8px;
+    font-size: 0.88rem;
+  }
+
+  .nav {
+    gap: 4px;
+  }
+}

@@ -1,0 +1,71 @@
+/* Base que comparten los demos. Cada demo la incluye con `composes`.
+   :where() deja la especificidad en cero para que cada demo pueda cambiarla. */
+
+.base {
+  min-height: 100%;
+  padding-top: var(--espacio-camara, 0px);
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: left;
+}
+
+:where(.base) img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+:where(.base) button {
+  font: inherit;
+  border: 0;
+  cursor: pointer;
+}
+
+/* En demos de fondo claro el foco del teclado va en oscuro para que se vea */
+.claro :focus-visible {
+  outline-color: #1b1410;
+}
+
+.etiqueta {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font: 600 11px/1.4 "Figtree Variable", sans-serif;
+  background: rgba(0, 0, 0, 0.75);
+  color: #fff;
+}
+
+.nota {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border-radius: 10px 10px 10px 2px;
+  background: #dcf8c6;
+  color: #1b2a12;
+  font: 500 13px/1.4 "Figtree Variable", sans-serif;
+}
+
+/* Demos tipo app: ocupan la pantalla completa y desplazan solo su contenido,
+   así las hojas y barras inferiores quedan fijas dentro del celular. */
+.app {
+  composes: base;
+  position: relative;
+  height: 100%;
+  padding-top: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--d-fondo);
+  color: var(--d-texto);
+}
+
+.desplazable {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.desplazable::-webkit-scrollbar {
+  display: none;
+}
+

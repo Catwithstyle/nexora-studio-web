@@ -1,0 +1,317 @@
+.raiz {
+  composes: app claro from "../comunes/comunes.module.css";
+  --d-fondo: #f5f8f8;
+  --d-texto: #0f2a33;
+  --d-suave: #4c6670;
+  --d-linea: #d3e0e3;
+  --d-superficie: #ffffff;
+  --d-acento: #0d6e75;
+  --d-sobre-acento: #ffffff;
+  --d-exito: #0d6e75;
+  --d-radio: 12px;
+  font-family: "Figtree Variable", sans-serif;
+}
+
+.cabeza {
+  padding: calc(var(--espacio-camara, 0px) + 2px) 14px 12px;
+  background: #0d6e75;
+  color: #fff;
+}
+
+.cabezaFila {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.clinica {
+  font: 700 18px/1.1 "Bricolage Grotesque Variable", sans-serif;
+}
+
+.etiqueta {
+  background: #fff;
+  color: #0f2a33;
+}
+
+.paso {
+  margin-top: 10px;
+  font-size: 13px;
+  opacity: 0.92;
+}
+
+.paso strong {
+  display: block;
+  font-size: 17px;
+  opacity: 1;
+}
+
+.paso strong:focus {
+  outline: none;
+}
+
+.progreso {
+  height: 4px;
+  margin-top: 10px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.3);
+  overflow: hidden;
+}
+
+.progreso span {
+  display: block;
+  height: 100%;
+  background: #fff;
+  transform-origin: left;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cuerpo {
+  padding: 14px;
+}
+
+.subtitulo {
+  margin: 4px 0 8px;
+  font-weight: 700;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.chips button {
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--d-superficie);
+  color: var(--d-texto);
+  box-shadow: inset 0 0 0 1.5px var(--d-linea);
+  font-weight: 600;
+}
+
+.chips button:hover {
+  box-shadow: inset 0 0 0 1.5px var(--d-acento);
+  text-decoration: underline;
+}
+
+.chips button[aria-pressed="true"] {
+  background: var(--d-acento);
+  color: #fff;
+  box-shadow: none;
+}
+
+/* Tarjetas de médico (radios con foto) */
+.medicos {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.medico {
+  position: relative;
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 12px;
+  align-items: center;
+  padding: 10px;
+  border-radius: var(--d-radio);
+  background: var(--d-superficie);
+  box-shadow: inset 0 0 0 1.5px var(--d-linea);
+  cursor: pointer;
+}
+
+.medico input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.medico:hover {
+  box-shadow: inset 0 0 0 2.5px var(--d-acento);
+}
+
+.medico:hover strong {
+  text-decoration: underline;
+}
+
+.medico:has(input:checked) {
+  box-shadow: inset 0 0 0 2.5px var(--d-acento);
+  background: #e7f3f3;
+}
+
+.medico:has(input:focus-visible) {
+  outline: 3px solid var(--d-acento);
+  outline-offset: 2px;
+}
+
+.medico img {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.medicoInfo {
+  display: grid;
+}
+
+.suave {
+  color: var(--d-suave);
+  font-size: 13px;
+}
+
+/* Días */
+.dias {
+  display: flex;
+  gap: 6px;
+  margin: 0 -14px 14px;
+  padding: 2px 14px 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.dia {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  min-height: 64px;
+  border-radius: var(--d-radio);
+  background: var(--d-superficie);
+  color: var(--d-texto);
+  box-shadow: inset 0 0 0 1.5px var(--d-linea);
+}
+
+.dia strong {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.dia span {
+  font-size: 12px;
+}
+
+.dia:hover:not(:disabled) {
+  box-shadow: inset 0 0 0 2.5px var(--d-acento);
+  transform: translateY(-1px);
+}
+
+.dia[aria-pressed="true"] {
+  background: var(--d-acento);
+  color: #fff;
+  box-shadow: none;
+}
+
+.dia:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.leyenda {
+  margin: -6px 0 12px;
+  color: var(--d-suave);
+  font-size: 12px;
+}
+
+.horas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.hora {
+  min-height: 44px;
+  border-radius: 10px;
+  background: var(--d-superficie);
+  color: var(--d-texto);
+  box-shadow: inset 0 0 0 1.5px var(--d-linea);
+  font-weight: 600;
+}
+
+.hora:hover:not(:disabled) {
+  box-shadow: inset 0 0 0 2.5px var(--d-acento);
+  text-decoration: underline;
+}
+
+.hora[aria-pressed="true"] {
+  background: var(--d-acento);
+  color: #fff;
+  box-shadow: none;
+}
+
+.hora:disabled {
+  color: #8a9ba1;
+  text-decoration: line-through;
+  cursor: not-allowed;
+  background: transparent;
+}
+
+.elegido {
+  margin-bottom: 14px;
+  padding: 10px 12px;
+  border-radius: var(--d-radio);
+  background: #e7f3f3;
+}
+
+/* Comprobante de la cita */
+.comprobante {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  border-radius: var(--d-radio);
+  background: var(--d-superficie);
+  box-shadow: inset 0 0 0 1.5px var(--d-linea);
+}
+
+.comprobanteMedico {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 10px;
+  align-items: center;
+}
+
+.comprobanteMedico img {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.comprobante dl {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding-top: 10px;
+  border-top: 1px dashed var(--d-linea);
+}
+
+.comprobante dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.comprobante dt {
+  color: var(--d-suave);
+}
+
+.comprobante dd {
+  margin: 0;
+  font-weight: 700;
+  text-align: right;
+}
+
+.chips button:active,
+.dia:active:not(:disabled),
+.hora:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.medico:active {
+  transform: translateY(1px);
+}

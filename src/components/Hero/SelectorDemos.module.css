@@ -1,0 +1,76 @@
+.selector {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  max-width: 420px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.chip {
+  position: relative;
+  overflow: hidden;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1.5px solid var(--linea-fuerte);
+  background: var(--fondo-2);
+  color: var(--texto);
+  font: 600 0.95rem/1 var(--cuerpo);
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.chip:hover {
+  border-color: var(--texto);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.chip:active {
+  transform: translateY(1px);
+}
+
+.chip[aria-selected="true"] {
+  background: var(--texto);
+  color: var(--fondo);
+  border-color: var(--texto);
+}
+
+.progreso {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--sol);
+  transform-origin: left;
+}
+
+.pausa {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 0;
+  background: transparent;
+  color: var(--suave);
+  font: 600 0.9rem/1 var(--cuerpo);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.pausa:hover {
+  color: var(--texto);
+  text-decoration-thickness: 2px;
+}
+
+.pausa:active {
+  transform: translateY(1px);
+}

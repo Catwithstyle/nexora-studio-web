@@ -1,0 +1,336 @@
+.raiz {
+  composes: app claro from "../comunes/comunes.module.css";
+  --d-fondo: #ffffff;
+  --d-texto: #161616;
+  --d-suave: #5f5f5f;
+  --d-linea: #e2e0dc;
+  --d-superficie: #f4f2ee;
+  --d-acento: #161616;
+  --d-sobre-acento: #ffffff;
+  --d-exito: #18763f;
+  --d-radio: 4px;
+  font-family: "Figtree Variable", sans-serif;
+}
+
+.cabeza {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: calc(var(--espacio-camara, 0px) + 2px) 12px 8px;
+  border-bottom: 1px solid var(--d-linea);
+}
+
+.marca {
+  font: italic 500 26px/1 "Fraunces Variable", serif;
+  letter-spacing: -0.01em;
+}
+
+.marcaGrupo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bolsa {
+  position: relative;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--d-superficie);
+  color: var(--d-texto);
+  font-weight: 700;
+}
+
+.bolsa:hover {
+  text-decoration: underline;
+}
+
+.burbuja {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  margin-left: 6px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--d-texto);
+  color: var(--d-fondo);
+  font-size: 12px;
+}
+
+.volver {
+  min-height: 44px;
+  padding: 0 12px 0 4px;
+  background: transparent;
+  color: var(--d-texto);
+  font-weight: 700;
+}
+
+.volver:hover {
+  text-decoration: underline;
+}
+
+/* Inicio */
+.banner {
+  position: relative;
+  height: 250px;
+  overflow: hidden;
+  color: #fff;
+}
+
+.banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 20%, rgba(0, 0, 0, 0.6) 45%, rgba(0, 0, 0, 0.8) 100%);
+}
+
+.bannerTexto {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  z-index: 1;
+}
+
+.bannerTitulo {
+  font: 500 28px/1 "Fraunces Variable", serif;
+}
+
+.bannerBoton {
+  margin-top: 10px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: #fff;
+  color: #161616;
+  font-weight: 700;
+}
+
+.bannerBoton:hover {
+  text-decoration: underline;
+}
+
+.filtros {
+  display: flex;
+  gap: 6px;
+  padding: 12px;
+}
+
+.filtros button {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--d-texto);
+  box-shadow: inset 0 0 0 1.5px var(--d-linea);
+  font-weight: 600;
+}
+
+.filtros button:hover {
+  box-shadow: inset 0 0 0 1.5px var(--d-texto);
+  text-decoration: underline;
+}
+
+.filtros button[aria-pressed="true"] {
+  background: var(--d-texto);
+  color: var(--d-fondo);
+  box-shadow: none;
+}
+
+.rejilla {
+  list-style: none;
+  margin: 0;
+  padding: 0 12px 16px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 10px;
+}
+
+.tarjeta {
+  position: relative;
+}
+
+.abrir {
+  width: 100%;
+  display: grid;
+  gap: 2px;
+  padding: 0;
+  background: transparent;
+  color: var(--d-texto);
+  text-align: left;
+}
+
+.abrir img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  background: var(--d-superficie);
+  margin-bottom: 6px;
+  transition: transform 0.3s;
+}
+
+.abrir:hover img {
+  transform: scale(1.03);
+}
+
+.abrir:hover .nombre {
+  text-decoration: underline;
+}
+
+.nombre {
+  font-weight: 600;
+}
+
+.precio {
+  color: var(--d-suave);
+}
+
+.favorito {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  display: grid;
+  place-items: center;
+}
+
+.favorito svg {
+  width: 20px;
+  height: 20px;
+  fill: transparent;
+  stroke: #161616;
+  stroke-width: 2;
+  transition: transform 0.2s;
+}
+
+.favorito:hover svg {
+  transform: scale(1.12);
+}
+
+.favorito[aria-pressed="true"] svg {
+  fill: #c0392b;
+  stroke: #c0392b;
+}
+
+/* Producto */
+.fotoProducto {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  background: var(--d-superficie);
+}
+
+.detalle {
+  padding: 14px 14px 18px;
+}
+
+.detalleNombre {
+  font: 500 24px/1.1 "Fraunces Variable", serif;
+}
+
+.detallePrecio {
+  margin: 4px 0 14px;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.agotadas {
+  margin: -8px 0 14px;
+  color: var(--d-suave);
+  font-size: 12px;
+}
+
+/* Bolsa */
+.bolsaCuerpo {
+  padding: 14px;
+}
+
+.bolsaTitulo {
+  margin-bottom: 12px;
+  font: 500 24px/1 "Fraunces Variable", serif;
+}
+
+.titulo:focus,
+.bolsaTitulo:focus,
+.detalleNombre:focus {
+  outline: none;
+}
+
+.lineas {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.linea {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 12px;
+}
+
+.linea img {
+  width: 64px;
+  height: 84px;
+  object-fit: cover;
+}
+
+.lineaInfo {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+}
+
+.lineaFila {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.vacio {
+  display: grid;
+  gap: 12px;
+  padding: 40px 0;
+  text-align: center;
+  color: var(--d-suave);
+}
+
+.cierre {
+  display: grid;
+  gap: 12px;
+}
+
+.numero {
+  text-align: center;
+  color: var(--d-suave);
+  font-weight: 600;
+}
+
+.banner :focus-visible {
+  outline-color: #fff;
+}
+
+.bolsa:active,
+.volver:active,
+.filtros button:active {
+  transform: translateY(1px);
+}
+
+.favorito:active,
+.bannerBoton:active,
+.abrir:active {
+  transform: scale(0.96);
+}

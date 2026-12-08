@@ -1,0 +1,211 @@
+/* Clip vertical tipo historia: fotos con acercamiento lento y textos que entran */
+.clip {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: #1a1512;
+  color: #fff;
+}
+
+.escena {
+  position: absolute;
+  inset: 0;
+}
+
+.foto {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: acercar 4.6s linear both;
+}
+
+.alterna .foto {
+  animation-name: alejar;
+}
+
+@keyframes acercar {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.14);
+  }
+}
+
+@keyframes alejar {
+  from {
+    transform: scale(1.14);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+/* Oscurece abajo para que el texto blanco se lea */
+.velo {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0) 20%, rgba(0, 0, 0, 0.55) 40%, rgba(0, 0, 0, 0.78) 100%);
+}
+
+.texto {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 96px;
+  display: grid;
+  font-family: "Fraunces Variable", serif;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+}
+
+.texto span {
+  display: block;
+  animation: entrar 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes entrar {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.titular span {
+  font-size: 50px;
+  line-height: 0.95;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.nombres span {
+  font-size: 54px;
+  line-height: 1;
+  font-weight: 300;
+}
+
+.nombres span:last-child {
+  font-style: italic;
+}
+
+.fecha span:first-child {
+  font-size: 84px;
+  line-height: 0.9;
+  font-weight: 300;
+}
+
+.fecha span {
+  font-size: 24px;
+}
+
+.lugar span:first-child {
+  font-size: 44px;
+  line-height: 1;
+}
+
+.lugar span {
+  font-size: 20px;
+  font-style: italic;
+}
+
+.texto .pie {
+  margin-top: 12px;
+  font-family: "Figtree Variable", sans-serif;
+  font-size: 14px;
+  line-height: 1.3;
+  font-style: normal;
+}
+
+.pausado .foto,
+.pausado .texto span {
+  animation-play-state: paused;
+}
+
+/* Barras de progreso, una por escena */
+.segmentos {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  right: 12px;
+  z-index: 2;
+  display: flex;
+  gap: 4px;
+}
+
+.segmento {
+  flex: 1;
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.35);
+  overflow: hidden;
+}
+
+.segmento span {
+  display: block;
+  height: 100%;
+  background: #fff;
+  transform-origin: left;
+}
+
+.controles {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 14px;
+  z-index: 2;
+  display: flex;
+  gap: 8px;
+}
+
+.boton {
+  flex: 1;
+  min-height: 46px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #2a211c;
+  font-weight: 700;
+}
+
+.boton:hover {
+  text-decoration: underline;
+}
+
+.boton:active {
+  transform: translateY(1px);
+}
+
+.botonClaro {
+  background: rgba(20, 16, 13, 0.55);
+  color: #fff;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.7);
+}
+
+.notaClip {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 70px;
+  z-index: 3;
+}
+
+/* Sobre el video oscuro, el foco del teclado va en blanco */
+.clip :focus-visible {
+  outline-color: #fff;
+}
+
+/* Con movimiento reducido el clip empieza en pausa: sin esto el texto
+   quedaría congelado en su primer cuadro, invisible. */
+@media (prefers-reduced-motion: reduce) {
+  .foto,
+  .texto span {
+    animation: none;
+  }
+}
+

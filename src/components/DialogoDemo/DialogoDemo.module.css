@@ -1,0 +1,54 @@
+.dialogo {
+  width: min(420px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  border: 0;
+  border-radius: 24px;
+  background: var(--fondo-2);
+  color: var(--texto);
+  overflow-y: auto;
+}
+
+.dialogo::backdrop {
+  background: rgba(5, 13, 16, 0.8);
+}
+
+.dialogo[open] {
+  animation: abrir 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes abrir {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-height: 760px) {
+  .dialogo {
+    --alto-telefono: 540px;
+  }
+}
+
+.contenido {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  padding: 18px 18px 24px;
+}
+
+.barra {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.barra h2 {
+  font-size: 1.05rem;
+}

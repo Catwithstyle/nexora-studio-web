@@ -1,0 +1,43 @@
+.pie {
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 32px var(--lado) 28px;
+  color: var(--suave);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 6px;
+}
+
+.enlaces a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 10px;
+  border-radius: 8px;
+  color: var(--texto);
+  text-decoration: underline;
+  text-decoration-color: var(--linea-fuerte);
+  text-underline-offset: 4px;
+}
+
+.enlaces a:hover {
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 2px;
+}
+
+.enlaces a:active {
+  opacity: 0.7;
+}
+
+.aviso {
+  font-size: 0.85rem;
+}

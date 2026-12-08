@@ -1,0 +1,49 @@
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 26px;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  font: 700 1rem/1 var(--cuerpo);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.15s, background-color 0.15s, color 0.15s;
+}
+
+.boton:active {
+  transform: translateY(2px) scale(0.98);
+}
+
+.sol {
+  background: var(--sol);
+  color: var(--sobre-sol);
+}
+
+.sol:hover {
+  background: var(--sol-fuerte);
+  transform: translateY(-2px);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.borde {
+  background: transparent;
+  border-color: var(--linea-fuerte);
+  color: var(--texto);
+}
+
+.borde:hover {
+  border-color: var(--texto);
+  background: var(--texto);
+  color: var(--fondo);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.chico {
+  min-height: 44px;
+  padding: 0 18px;
+  font-size: 0.95rem;
+}
