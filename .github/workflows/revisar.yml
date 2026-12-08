@@ -1,0 +1,24 @@
+# Revisa el código y arma la página en cada push y pull request.
+# Si algo falla, GitHub muestra una ✗ roja junto al commit.
+name: Revisar
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
