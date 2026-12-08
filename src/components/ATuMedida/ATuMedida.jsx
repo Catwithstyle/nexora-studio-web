@@ -17,6 +17,12 @@ export function ATuMedida() {
   const [letra, setLetra] = useState(letras[0]);
   const [forma, setForma] = useState(formas[0]);
   const [negocio, setNegocio] = useState(negocios[0]);
+  // Cuenta cada cambio para que la muestra dé un destello y se note qué se movió
+  const [cambios, setCambios] = useState(0);
+  const conDestello = (fijar) => (valor) => {
+    fijar(valor);
+    setCambios((n) => n + 1);
+  };
 
   const nombreVisible = nombre.trim() || t("Tu negocio", "Your business");
   const mensaje = mensajes.personalizada(
@@ -48,8 +54,13 @@ export function ATuMedida() {
       </Revelar>
 
       <div className={estilos.probador}>
+        {/* En celular la muestra queda fija arriba mientras se eligen las opciones debajo */}
         <Revelar className={estilos.ladoMuestra}>
+          <p className={estilos.etiquetaMuestra} aria-hidden="true">
+            {t("Tu página, en vivo", "Your site, live")}
+          </p>
           <div className={estilos.muestra} style={variables}>
+            {cambios > 0 && !reducir && <span key={cambios} className={estilos.destello} aria-hidden="true" />}
             <div className={estilos.muestraFoto}>
               <AnimatePresence mode="popLayout" initial={false}>
                 <motion.img
@@ -89,26 +100,26 @@ export function ATuMedida() {
             />
           </label>
 
-          <Grupo etiqueta={t("Tipo de negocio", "Business type")} opciones={negocios} valor={negocio} alCambiar={setNegocio} />
+          <Grupo etiqueta={t("Tipo de negocio", "Business type")} opciones={negocios} valor={negocio} alCambiar={conDestello(setNegocio)} />
           <Grupo
             etiqueta={t("Color", "Color")}
             opciones={colores}
             valor={color}
-            alCambiar={setColor}
+            alCambiar={conDestello(setColor)}
             muestra={(c) => <span className={estilos.gota} style={{ background: c.fondo }} aria-hidden="true" />}
           />
           <Grupo
             etiqueta={t("Letra", "Font")}
             opciones={letras}
             valor={letra}
-            alCambiar={setLetra}
+            alCambiar={conDestello(setLetra)}
             muestra={(l) => (
               <span className={estilos.aa} style={{ fontFamily: l.familia }} aria-hidden="true">
                 Aa
               </span>
             )}
           />
-          <Grupo etiqueta={t("Forma", "Shape")} opciones={formas} valor={forma} alCambiar={setForma} />
+          <Grupo etiqueta={t("Forma", "Shape")} opciones={formas} valor={forma} alCambiar={conDestello(setForma)} />
 
           <BotonWhatsApp mensaje={mensaje} className={estilos.pedir}>
             {t("Quiero mi página así", "I want my site like this")}

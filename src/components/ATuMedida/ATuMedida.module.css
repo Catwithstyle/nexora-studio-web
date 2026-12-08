@@ -35,20 +35,39 @@
   align-items: start;
 }
 
+/* La muestra queda fija mientras se eligen opciones: en PC a la derecha, en celular arriba */
+.ladoMuestra {
+  position: sticky;
+  z-index: 2;
+}
+
+.etiquetaMuestra {
+  margin-bottom: 10px;
+  color: var(--suave);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-align: center;
+}
+
 @media (min-width: 900px) {
   .probador {
-    grid-template-columns: minmax(0, 1fr) 340px;
+    grid-template-columns: minmax(0, 1fr) 360px;
   }
 
   .ladoMuestra {
-    position: sticky;
     top: calc(var(--alto-encabezado) + 24px);
     order: 2;
+    padding: 18px 10px 26px;
+    border-radius: 36px;
+    background: var(--fondo-2);
+    border: 1px solid var(--linea);
   }
 }
 
+
 /* La muestra: una mini página que cambia con cada opción */
 .muestra {
+  position: relative;
   width: min(340px, 100%);
   margin: 0 auto;
   padding: 14px 14px 20px;
@@ -274,4 +293,92 @@
   height: 10px;
   border-radius: 50%;
   background: var(--sol);
+}
+
+/* Va al final para que gane sobre los estilos base de la muestra */
+/* En celular la muestra se vuelve una tarjeta horizontal y baja con la persona,
+   así ve el cambio en el mismo momento en que toca una opción */
+@media (max-width: 899px) {
+  .probador {
+    gap: 20px;
+  }
+
+  .ladoMuestra {
+    top: var(--alto-encabezado);
+    margin-inline: calc(-1 * var(--lado));
+    padding: 10px var(--lado) 14px;
+    background: var(--fondo-2);
+    box-shadow: 0 14px 18px -16px var(--sombra-telefono);
+  }
+
+  .etiquetaMuestra {
+    margin-bottom: 6px;
+    text-align: left;
+  }
+
+  .muestra {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    grid-template-areas:
+      "foto nombre"
+      "foto lema"
+      "foto boton";
+    column-gap: 14px;
+    align-items: center;
+    width: 100%;
+    max-width: 480px;
+    padding: 10px;
+    border-radius: 22px;
+  }
+
+  /* Destello que recorre el borde de la muestra cada vez que cambia una opción */
+.destello {
+  position: absolute;
+  inset: -4px;
+  z-index: 1;
+  border: 3px solid var(--p-color);
+  border-radius: inherit;
+  pointer-events: none;
+  animation: destello 0.7s ease-out forwards;
+}
+
+@keyframes destello {
+  from {
+    opacity: 1;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.03);
+  }
+}
+
+.muestraFoto {
+    grid-area: foto;
+    aspect-ratio: 1;
+    align-self: stretch;
+  }
+
+  .muestraNombre {
+    grid-area: nombre;
+    margin: 2px 0 2px;
+    font-size: 1.25rem;
+  }
+
+  .muestraLema {
+    grid-area: lema;
+    margin: 0;
+    font-size: 0.85rem;
+  }
+
+  .muestraLista {
+    display: none;
+  }
+
+  .muestraBoton {
+    grid-area: boton;
+    min-height: 38px;
+    margin-top: 8px;
+    font-size: 0.9rem;
+  }
 }
